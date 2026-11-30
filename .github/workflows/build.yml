@@ -21,7 +21,7 @@ jobs:
       - uses: golovinengineer/canopen-dictator@v0.2.0
         with:
           version: ${{ github.event.client_payload.version }}
-      - run: dictator check device.objdict.toml --strict
+      - run: dictator check device.objdict --strict
       - run: cmake -S . -B build
       - run: cmake --build build
       - run: cmake --build build --target od_docs
@@ -39,9 +39,9 @@ jobs:
       - uses: golovinengineer/canopen-dictator@v0.2.0
         with:
           version: ${{ github.event.client_payload.version }}
-      - name: dictator check rejects broken/device.objdict.toml
+      - name: dictator check rejects broken/device.objdict
         run: |
-          if dictator check broken/device.objdict.toml --strict 2> "$RUNNER_TEMP/err"; then
+          if dictator check broken/device.objdict --strict 2> "$RUNNER_TEMP/err"; then
             echo "::error::dictator check accepted a broken project"
             exit 1
           fi

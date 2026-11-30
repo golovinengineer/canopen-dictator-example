@@ -14,7 +14,7 @@ target_include_directories(canfestival INTERFACE "${co_stack_SOURCE_DIR}/include
 
 find_package(Dictator 0.2 REQUIRED)
 dictator_add_object_dictionary(od
-  PROJECT  device.objdict.toml
+  PROJECT  device.objdict
   STACK    canfestival
   NAME     ObjDict
   LINK     canfestival
