@@ -12,11 +12,10 @@ FetchContent_MakeAvailable(co_stack)
 add_library(canfestival INTERFACE)
 target_include_directories(canfestival INTERFACE "${co_stack_SOURCE_DIR}/include")
 
-find_package(Dictator 0.2 REQUIRED)
+find_package(Dictator 0.5 REQUIRED)
 dictator_add_object_dictionary(od
   PROJECT  device.objdict
-  STACK    canfestival
-  NAME     ObjDict
+  STACK    co_stack
   LINK     canfestival
   EDS      device.eds
   MARKDOWN device.md)
