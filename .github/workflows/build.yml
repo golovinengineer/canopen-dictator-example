@@ -18,9 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: golovinengineer/canopen-dictator@v0.5.0
+      - uses: golovinengineer/canopen-dictator@v0.6.0
         with:
           version: ${{ github.event.client_payload.version }}
+          # Fails if docs/device.md or the README block is out of date.
+          project: device.objdict
+          docs: docs/device.md
+          readme: README.md
       - run: dictator check device.objdict --strict
       - run: cmake -S . -B build
       - run: cmake --build build
@@ -30,13 +34,14 @@ jobs:
           name: object-dictionary
           path: |
             build/device.eds
+            build/device.dcf
             build/device.md
 
   check-fails:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: golovinengineer/canopen-dictator@v0.5.0
+      - uses: golovinengineer/canopen-dictator@v0.6.0
         with:
           version: ${{ github.event.client_payload.version }}
       - name: dictator check rejects broken/device.objdict
