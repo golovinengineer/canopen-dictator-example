@@ -23,6 +23,8 @@ default_string_size = 10
 [object.0x1000]
 name = "Device Type"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "NMT"
 type = "u32"
 access = "ro"
 default = "0x00000000"
@@ -30,6 +32,7 @@ default = "0x00000000"
 [object.0x1001]
 name = "Error Register"
 kind = "var"
+count_label = "EM"
 type = "u8"
 access = "ro"
 pdo = "optional"
@@ -53,6 +56,8 @@ sub = [
 [object.0x1005]
 name = "SYNC COB ID"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "SYNC"
 type = "u32"
 access = "rw"
 default = "0x00000080"
@@ -60,6 +65,8 @@ default = "0x00000080"
 [object.0x1006]
 name = "Communication / Cycle Period"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "SYNC_PROD"
 type = "u32"
 access = "rw"
 default = "0x00000000"
@@ -67,6 +74,7 @@ default = "0x00000000"
 [object.0x1007]
 name = "Synchronous Window Length"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "u32"
 access = "rw"
 default = "0x00000000"
@@ -74,6 +82,7 @@ default = "0x00000000"
 [object.0x1008]
 name = "Manufacturer Device Name"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "string"
 access = "const"
 default = "Example Device"
@@ -81,6 +90,7 @@ default = "Example Device"
 [object.0x1009]
 name = "Manufacturer Hardware Version"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "string"
 access = "const"
 default = "1.0"
@@ -88,6 +98,7 @@ default = "1.0"
 [object.0x100A]
 name = "Manufacturer Software Version"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "string"
 access = "const"
 default = "0.1.0"
@@ -95,6 +106,7 @@ default = "0.1.0"
 [object.0x1010]
 name = "Store parameters"
 kind = "record"
+count_label = "STORAGE"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "ro", default = "0x03" },
   { sub = 0x01, name = "Save All Parameters", type = "u32", access = "rw", default = "0x00000001" },
@@ -115,6 +127,8 @@ sub = [
 [object.0x1012]
 name = "TIME COB ID"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "TIME"
 type = "u32"
 access = "rw"
 default = "0x00000100"
@@ -122,6 +136,8 @@ default = "0x00000100"
 [object.0x1014]
 name = "Emergency COB ID"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "EM_PROD"
 type = "u32"
 access = "rw"
 default = "$NODEID+0x80"
@@ -129,6 +145,7 @@ default = "$NODEID+0x80"
 [object.0x1015]
 name = "Inhibit Time Emergency"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "u16"
 access = "rw"
 default = "0x0000"
@@ -136,6 +153,8 @@ default = "0x0000"
 [object.0x1016]
 name = "Consumer Heartbeat Time"
 kind = "array"
+storage_group = "PERSIST_COMM"
+count_label = "HB_CONS"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "ro", default = "0x04" },
   { sub = 0x01, name = "Consumer Heartbeat Time", type = "u32", access = "rw", default = "0x00000000" },
@@ -147,6 +166,8 @@ sub = [
 [object.0x1017]
 name = "Producer Heartbeat Time"
 kind = "var"
+storage_group = "PERSIST_COMM"
+count_label = "HB_PROD"
 type = "u16"
 access = "rw"
 default = "0x03E8"
@@ -154,6 +175,7 @@ default = "0x03E8"
 [object.0x1018]
 name = "Identity"
 kind = "record"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "ro", default = "0x04" },
   { sub = 0x01, name = "Vendor ID", type = "u32", access = "ro", default = "0x00000000" },
@@ -165,6 +187,7 @@ sub = [
 [object.0x1019]
 name = "Synchronous counter overflow value"
 kind = "var"
+storage_group = "PERSIST_COMM"
 type = "u8"
 access = "rw"
 default = "0x00"
@@ -172,6 +195,7 @@ default = "0x00"
 [object.0x1200]
 name = "Server SDO Parameter"
 kind = "record"
+count_label = "SDO_SRV"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "ro", default = "0x02" },
   { sub = 0x01, name = "COB ID Client to Server (Receive SDO)", type = "u32", access = "ro", default = "$NODEID+0x600" },
@@ -181,6 +205,8 @@ sub = [
 [object.0x1280]
 name = "Client SDO 1 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "SDO_CLI"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "ro", default = "0x03" },
   { sub = 0x01, name = "COB ID Client to Server (Transmit SDO)", type = "u32", access = "rw", default = "0x80000000" },
@@ -191,6 +217,8 @@ sub = [
 [object.0x1400]
 name = "Receive PDO 1 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "RPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x05" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x200" },
@@ -203,6 +231,8 @@ sub = [
 [object.0x1401]
 name = "Receive PDO 2 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "RPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x05" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x300" },
@@ -215,6 +245,8 @@ sub = [
 [object.0x1402]
 name = "Receive PDO 3 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "RPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x05" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x80000400" },
@@ -227,6 +259,8 @@ sub = [
 [object.0x1403]
 name = "Receive PDO 4 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "RPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x05" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x80000500" },
@@ -239,6 +273,7 @@ sub = [
 [object.0x1600]
 name = "Receive PDO 1 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 1 Mapping for an application object 1", type = "u32", access = "rw", default = "0x62000108" },
@@ -254,6 +289,7 @@ sub = [
 [object.0x1601]
 name = "Receive PDO 2 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 2 Mapping for an application object 1", type = "u32", access = "rw", default = "0x20020010" },
@@ -269,6 +305,7 @@ sub = [
 [object.0x1602]
 name = "Receive PDO 3 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 3 Mapping for an application object 1", type = "u32", access = "rw", default = "0x00000000" },
@@ -284,6 +321,7 @@ sub = [
 [object.0x1603]
 name = "Receive PDO 4 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 4 Mapping for an application object 1", type = "u32", access = "rw", default = "0x00000000" },
@@ -299,6 +337,8 @@ sub = [
 [object.0x1800]
 name = "Transmit PDO 1 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "TPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x06" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x180" },
@@ -312,6 +352,8 @@ sub = [
 [object.0x1801]
 name = "Transmit PDO 2 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "TPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x06" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x280" },
@@ -325,6 +367,8 @@ sub = [
 [object.0x1802]
 name = "Transmit PDO 3 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "TPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x06" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x80000380" },
@@ -338,6 +382,8 @@ sub = [
 [object.0x1803]
 name = "Transmit PDO 4 Parameter"
 kind = "record"
+storage_group = "PERSIST_COMM"
+count_label = "TPDO"
 sub = [
   { sub = 0x00, name = "Highest SubIndex Supported", type = "u8", access = "ro", default = "0x06" },
   { sub = 0x01, name = "COB ID used by PDO", type = "u32", access = "rw", default = "$NODEID+0x80000480" },
@@ -351,6 +397,7 @@ sub = [
 [object.0x1A00]
 name = "Transmit PDO 1 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 1 Mapping for a process data variable 1", type = "u32", access = "rw", default = "0x60000108" },
@@ -366,6 +413,7 @@ sub = [
 [object.0x1A01]
 name = "Transmit PDO 2 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 2 Mapping for a process data variable 1", type = "u32", access = "rw", default = "0x21010108" },
@@ -381,6 +429,7 @@ sub = [
 [object.0x1A02]
 name = "Transmit PDO 3 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 3 Mapping for a process data variable 1", type = "u32", access = "rw", default = "0x00000000" },
@@ -396,6 +445,7 @@ sub = [
 [object.0x1A03]
 name = "Transmit PDO 4 Mapping"
 kind = "array"
+storage_group = "PERSIST_COMM"
 sub = [
   { sub = 0x00, name = "Number of Entries", type = "u8", access = "rw", default = "0x08" },
   { sub = 0x01, name = "PDO 4 Mapping for a process data variable 1", type = "u32", access = "rw", default = "0x00000000" },

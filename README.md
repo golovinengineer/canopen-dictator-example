@@ -4,12 +4,19 @@ The reference setup for using [Dictator](https://github.com/golovinengineer/cano
 from CMake in CI: a minimal host "firmware" whose CANopen object dictionary
 is generated from `device.objdict` at build time, for the
 [co_stack](https://github.com/RoboticsHardwareSolutions/co_stack) CanFestival
-stack.
+stack. The same project also generates C for current upstream
+[CanFestival](https://github.com/beremiz/canfestival) (`od_upstream`) and for
+[CANopenNode](https://github.com/CANopenNode/CANopenNode) v4
+(`od_canopennode`, compiled with CANopenNode's `CANopen.c`), to show one
+dictionary serving several stacks.
 
 [`.github/workflows/build.yml`](.github/workflows/build.yml) installs Dictator
 with its GitHub Action, runs `dictator check device.objdict --strict`,
-builds the firmware and uploads the generated EDS and Markdown. A second job
-checks that `dictator check` fails on [`broken/`](broken/device.objdict).
+checks that the committed [object dictionary docs](docs/device.md) and the
+block below are up to date, builds the firmware and the other two stacks'
+object dictionaries, and uploads the generated EDS, DCF (CiA 306) and
+Markdown. A second job checks that `dictator check` fails on
+[`broken/`](broken/device.objdict).
 It also runs weekly and on a `dictator-release` repository dispatch.
 
 To copy it, take `CMakeLists.txt` and the `build` job, and put your own
@@ -25,8 +32,19 @@ Locally, with `dictator` installed:
 dictator cmake install
 cmake -S . -B build
 cmake --build build
-cmake --build build --target od_docs   # build/device.eds, build/device.md
+cmake --build build --target od_docs          # build/device.eds, .dcf, .md
+cmake --build build --target od_update_docs   # docs/device.md and the block below
 ```
+
+After changing `device.objdict`, run `od_update_docs` (or
+`dictator export device.objdict --md docs/device.md --readme README.md`) and
+commit the result; CI fails while they are out of date.
+
+<!-- dictator:begin device.objdict -->
+## Object dictionary
+
+**ExampleDevice**: 58 objects. See [docs/device.md](docs/device.md).
+<!-- dictator:end device.objdict -->
 
 ## Licence
 
